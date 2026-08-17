@@ -1,0 +1,225 @@
+version: "4.1"
+name: Usb_reader_ps3
+type: ARM
+deviceName: null
+packDir: null
+srcDirs:
+  - Middlewares
+  - USB_HOST
+  - Core
+  - FATFS
+  - LWIP
+  - Drivers
+  - User
+virtualFolder:
+  name: <virtual_root>
+  files: []
+  folders: []
+dependenceList: []
+outDir: build
+miscInfo:
+  uid: 93bd6cd80ecb0bcca25b8b5be45d56e5
+targets:
+  Debug:
+    cppPreprocessAttrs:
+      defineList:
+        - DEBUG
+        - USE_HAL_DRIVER
+        - STM32H743xx
+        - USE_PWR_LDO_SUPPLY
+      incList:
+        - Core/Inc
+        - Drivers/STM32H7xx_HAL_Driver/Inc
+        - Drivers/STM32H7xx_HAL_Driver/Inc/Legacy
+        - Drivers/CMSIS/Device/ST/STM32H7xx/Include
+        - Drivers/CMSIS/Include
+        - LWIP/App
+        - LWIP/Target
+        - USB_HOST/App
+        - USB_HOST/Target
+        - Middlewares/Third_Party/LwIP/src/include
+        - Middlewares/Third_Party/LwIP/system
+        - Middlewares/Third_Party/FreeRTOS/Source/include
+        - Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2
+        - Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F
+        - Drivers/BSP/Components/lan8742
+        - Middlewares/Third_Party/LwIP/src/include/netif/ppp
+        - Middlewares/ST/STM32_USB_Host_Library/Core/Inc
+        - Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc
+        - Middlewares/Third_Party/LwIP/src/include/lwip
+        - Middlewares/Third_Party/LwIP/src/include/lwip/apps
+        - Middlewares/Third_Party/LwIP/src/include/lwip/priv
+        - Middlewares/Third_Party/LwIP/src/include/lwip/prot
+        - Middlewares/Third_Party/LwIP/src/include/netif
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix/arpa
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix/net
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix/sys
+        - Middlewares/Third_Party/LwIP/src/include/compat/stdc
+        - Middlewares/Third_Party/LwIP/system/arch
+        - FATFS/Target
+        - FATFS/App
+        - Middlewares/Third_Party/FatFs/src
+        - Middlewares/Third_Party/LwIP/src/apps/http
+        - User
+      libList: []
+    excludeList:
+      - Third_Party/LwIP/src/apps/httpd/fsdata.c
+      - Middlewares/Third_Party/LwIP/src/include/lwip/apps/fsdata.c
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M7
+        floatingPointHardware: single
+        options:
+          version: 5
+          afterBuildTasks:
+            - name: python add_version_to_hex.py
+              abortAfterFailed: false
+              command: python add_version_to_hex.py
+              disable: false
+          asm-compiler:
+            ASM_FLAGS: -DDEBUG
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: ""
+            C_FLAGS: ""
+            language-c: c11
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-debug
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            misc-control: []
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            LD_FLAGS: ""
+            LIB_FLAGS: ""
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: STM32H743BITX_FLASH.ld
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+      OpenOCD:
+        baseAddr: "0x08000000"
+        bin: ""
+        interface: stlink
+        target: stm32h7x
+    uploader: OpenOCD
+  Release:
+    cppPreprocessAttrs:
+      defineList:
+        - USE_HAL_DRIVER
+        - STM32H743xx
+        - USE_PWR_LDO_SUPPLY
+      incList:
+        - Core/Inc
+        - Drivers/STM32H7xx_HAL_Driver/Inc
+        - Drivers/STM32H7xx_HAL_Driver/Inc/Legacy
+        - Drivers/CMSIS/Device/ST/STM32H7xx/Include
+        - Drivers/CMSIS/Include
+        - LWIP/App
+        - LWIP/Target
+        - USB_HOST/App
+        - USB_HOST/Target
+        - Middlewares/Third_Party/LwIP/src/include
+        - Middlewares/Third_Party/LwIP/system
+        - Middlewares/Third_Party/FreeRTOS/Source/include
+        - Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2
+        - Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F
+        - Drivers/BSP/Components/lan8742
+        - Middlewares/Third_Party/LwIP/src/include/netif/ppp
+        - Middlewares/ST/STM32_USB_Host_Library/Core/Inc
+        - Middlewares/ST/STM32_USB_Host_Library/Class/MSC/Inc
+        - Middlewares/Third_Party/LwIP/src/include/lwip
+        - Middlewares/Third_Party/LwIP/src/include/lwip/apps
+        - Middlewares/Third_Party/LwIP/src/include/lwip/priv
+        - Middlewares/Third_Party/LwIP/src/include/lwip/prot
+        - Middlewares/Third_Party/LwIP/src/include/netif
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix/arpa
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix/net
+        - Middlewares/Third_Party/LwIP/src/include/compat/posix/sys
+        - Middlewares/Third_Party/LwIP/src/include/compat/stdc
+        - Middlewares/Third_Party/LwIP/system/arch
+        - FATFS/Target
+        - FATFS/App
+        - Middlewares/Third_Party/FatFs/src
+        - Middlewares/Third_Party/LwIP/src/apps/http
+      libList: []
+    excludeList:
+      - Third_Party/LwIP/src/apps/httpd/fsdata.c
+    toolchain: GCC
+    toolchainConfigMap:
+      GCC:
+        archExtensions: ""
+        cpuType: Cortex-M7
+        floatingPointHardware: single
+        options:
+          version: 5
+          afterBuildTasks: []
+          asm-compiler:
+            ASM_FLAGS: ""
+          beforeBuildTasks: []
+          c/cpp-compiler:
+            CXX_FLAGS: ""
+            C_FLAGS: ""
+            language-c: c11
+            language-cpp: c++11
+            one-elf-section-per-data: true
+            one-elf-section-per-function: true
+            optimization: level-debug
+            warnings: all-warnings
+          global:
+            $float-abi-type: hard
+            misc-control: []
+            not-use-syscalls: true
+            output-debug-info: enable
+            use-newlib-nano: true
+          linker:
+            $outputTaskExcludes:
+              - .bin
+            LD_FLAGS: ""
+            LIB_FLAGS: ""
+            output-format: elf
+            remove-unused-input-sections: true
+        scatterFilePath: STM32H743BITX_FLASH.ld
+        storageLayout:
+          RAM: []
+          ROM: []
+        useCustomScatterFile: true
+    uploadConfigMap:
+      JLink:
+        baseAddr: ""
+        bin: ""
+        cpuInfo:
+          cpuName: "null"
+          vendor: "null"
+        otherCmds: ""
+        proType: 1
+        speed: 8000
+      OpenOCD:
+        baseAddr: "0x08000000"
+        bin: ""
+        interface: stlink
+        target: stm32h7x
+    uploader: OpenOCD
